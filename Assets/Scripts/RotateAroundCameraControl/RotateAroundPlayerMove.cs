@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerMove : MonoBehaviour
+public class RotateAroundPlayerMove : MonoBehaviour
 {
     [SerializeField]
     private Rigidbody rb;
@@ -40,7 +40,7 @@ public class PlayerMove : MonoBehaviour
         // cameraModeが0のときはカメラ方向に合わせる
         // 0のときはカメラ方向に合わせる
         // 1のときはキーボード入力方向に合わせる
-        if (CameraController.cameraMode == 0)
+        if (RotateAroundCameraControl.cameraMode == 0)
         {
             FollowCameraDirection();
         }
@@ -66,7 +66,7 @@ public class PlayerMove : MonoBehaviour
         inputDirection.Normalize();
 
         Vector3 moveVelocity;
-        if (CameraController.cameraMode == 0)
+        if (RotateAroundCameraControl.cameraMode == 0)
         {
             // カメラの向きに合わせて移動方向を変換
             moveVelocity = transform.TransformDirection(inputDirection) * speed;

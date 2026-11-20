@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CursorController : MonoBehaviour
+public class RotateAroundCursorController : MonoBehaviour
 {
     bool isCursorVisible = false;
     // Start is called before the first frame update
@@ -15,7 +15,7 @@ public class CursorController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (CameraController.cameraMode == 0)
+        if (RotateAroundCameraControl.cameraMode == 0)
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
