@@ -40,7 +40,7 @@ public class RotateAroundPlayerMove : MonoBehaviour
         // cameraModeが0のときはカメラ方向に合わせる
         // 0のときはカメラ方向に合わせる
         // 1のときはキーボード入力方向に合わせる
-        if (RotateAroundCameraControl.cameraMode == 0)
+        if (RotateAroundCameraController.cameraMode == 0)
         {
             FollowCameraDirection();
         }
@@ -66,7 +66,7 @@ public class RotateAroundPlayerMove : MonoBehaviour
         inputDirection.Normalize();
 
         Vector3 moveVelocity;
-        if (RotateAroundCameraControl.cameraMode == 0)
+        if (RotateAroundCameraController.cameraMode == 0)
         {
             // カメラの向きに合わせて移動方向を変換
             moveVelocity = transform.TransformDirection(inputDirection) * speed;

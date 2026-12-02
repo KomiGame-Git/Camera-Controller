@@ -15,7 +15,7 @@ public class RotateAroundCursorController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (RotateAroundCameraControl.cameraMode == 0)
+        if (RotateAroundCameraController.cameraMode == 0)
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {

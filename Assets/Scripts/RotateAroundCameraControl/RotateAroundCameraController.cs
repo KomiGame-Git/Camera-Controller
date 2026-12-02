@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RotateAroundCameraControl : MonoBehaviour
+public class RotateAroundCameraController : MonoBehaviour
 {
     [SerializeField]
     float rotationSpeed = 2.0f;

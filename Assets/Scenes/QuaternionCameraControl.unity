@@ -792,9 +792,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   rotationLerpTime: 0.1
-  komiCameraAnchor: {fileID: 2117155115}
+  cameraController: {fileID: 2117155115}
   playerBody: {fileID: 357989979}
-  moveDirection: {fileID: 1892039123}
+  moveDirectionObj: {fileID: 1892039123}
 --- !u!1 &2046189651
 GameObject:
   m_ObjectHideFlags: 0

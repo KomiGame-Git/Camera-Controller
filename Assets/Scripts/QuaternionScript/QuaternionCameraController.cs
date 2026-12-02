@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class QuaternionCameraAnchor : MonoBehaviour
+public class QuaternionCameraController : MonoBehaviour
 {
     [Header("オブジェクト設定")]
     public GameObject cameraAnchor;
@@ -82,20 +82,20 @@ public class QuaternionCameraAnchor : MonoBehaviour
         axisRight = GetPitchWorldRight();
 
         float angle = Vector3.SignedAngle(axisUp, cameraPos.transform.forward, axisRight);
-        Debug.Log("Angle between axisUp and camera forward: " + angle);
+        Debug.Log($"Angle: {angle} angleX: {-angleX}");
 
         // X軸回転を計算
         Quaternion pitchRotation = Quaternion.AngleAxis(-angleX, axisRight);
         if (cameraMode == KomiCameraMode.FirstPerson)
         {
-            if (angle - angleX > 90 - pitchLimit && mouseY > 0)
+            if (angle - angleX > 90 - pitchLimit + rotationSpeed && mouseY > 0)
             {
                 // X軸回転をカメラPositionに適用
                 cameraPos.transform.localPosition = pitchRotation * cameraPos.transform.localPosition;
                 // X軸回転をカメラRotationに適用
                 cameraPos.transform.localRotation = pitchRotation * cameraPos.transform.localRotation;
             }
-            else if (angle - angleX < 90 + pitchLimit && mouseY < 0)
+            else if (angle - angleX < 90 + pitchLimit - rotationSpeed && mouseY < 0)
             {
                 // X軸回転をカメラPositionに適用
                 cameraPos.transform.localPosition = pitchRotation * cameraPos.transform.localPosition;
@@ -105,14 +105,14 @@ public class QuaternionCameraAnchor : MonoBehaviour
         }
         else
         {
-            if (angle - angleX < 90 + pitchLimit&& mouseY > 0)
+            if (angle - angleX < 90 + pitchLimit - rotationSpeed && mouseY > 0)
             {
                 // X軸回転をカメラPositionに適用
                 cameraPos.transform.localPosition = pitchRotation * cameraPos.transform.localPosition;
                 // X軸回転をカメラRotationに適用
                 cameraPos.transform.localRotation = pitchRotation * cameraPos.transform.localRotation;
             }
-            else if (angle - angleX > 90 - pitchLimit && mouseY < 0)
+            else if (angle - angleX > 90 - pitchLimit + rotationSpeed && mouseY < 0)
             {
                 // X軸回転をカメラPositionに適用
                 cameraPos.transform.localPosition = pitchRotation * cameraPos.transform.localPosition;

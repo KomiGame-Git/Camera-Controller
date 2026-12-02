@@ -17,13 +17,16 @@ public class QuaternionPlayerMove : MonoBehaviour
 
     [Header("カメラ参照")]
     [SerializeField]
-    private QuaternionCameraAnchor komiCameraAnchor;
+    private QuaternionCameraController cameraController;
 
     [Header("オブジェクト参照")]
     [SerializeField]
     private GameObject playerBody;
     [SerializeField]
-    private GameObject moveDirection;
+    private GameObject moveDirectionObj;
+
+    private Vector3 inputKeyDirection;
+    private Vector3 moveDirection;
     // Start is called before the first frame update
     void Start()
     {
@@ -34,42 +37,62 @@ public class QuaternionPlayerMove : MonoBehaviour
     void Update()
     {
         // キー入力を取得
-        Vector3 inputKeyDirection = Vector3.zero;
+        Vector3 _inputKeyDirection = Vector3.zero;
         if (Input.GetKey(KeyCode.W))
         {
-            inputKeyDirection += Vector3.forward;
+            _inputKeyDirection += Vector3.forward;
         }
         if (Input.GetKey(KeyCode.S))
         {
-            inputKeyDirection += Vector3.back;
+            _inputKeyDirection += Vector3.back;
         }
         if (Input.GetKey(KeyCode.A))
         {
-            inputKeyDirection += Vector3.left;
+            _inputKeyDirection += Vector3.left;
         }
         if (Input.GetKey(KeyCode.D))
         {
-            inputKeyDirection += Vector3.right;
+            _inputKeyDirection += Vector3.right;
         }
-        inputKeyDirection.Normalize();
+        _inputKeyDirection.Normalize();
 
+        if (_inputKeyDirection != Vector3.zero)
+        {
+            inputKeyDirection = _inputKeyDirection;
+        }
 
-        Transform anchorTransform = komiCameraAnchor.cameraPos.transform;
-        Vector3 lookDirection = new Vector3(anchorTransform.forward.x, 0, anchorTransform.forward.z).normalized;
+        Transform anchorTransform = cameraController.cameraPos.transform;
+
+        if (cameraController.cameraMode == KomiCameraMode.FreePerson)
+        {
+            moveDirection = inputKeyDirection;
+        }
+        else
+        {
+            moveDirection = new Vector3(anchorTransform.forward.x, 0, anchorTransform.forward.z).normalized;
+        }
 
         // 移動方向オブジェクトの向きを更新
-        moveDirection.transform.rotation = Quaternion.LookRotation(lookDirection);
+        moveDirectionObj.transform.rotation = Quaternion.LookRotation(moveDirection);
 
+        Vector3 moveDirectionWorld = Vector3.zero;
+        if(cameraController.cameraMode == KomiCameraMode.FreePerson)
+        {
+            moveDirectionWorld = _inputKeyDirection;
+        }
+        else
+        {
+            moveDirectionWorld = moveDirectionObj.transform.TransformDirection(_inputKeyDirection);
+        }
+
+        rb.MovePosition(rb.position + moveDirectionWorld * moveSpeed * Time.deltaTime);
+        
         // cameraModeに応じてプレイヤーの向きを調整
         if (playerBody != null)
         {
             Quaternion a = playerBody.transform.rotation;
-            Quaternion b = Quaternion.LookRotation(lookDirection);
+            Quaternion b = Quaternion.LookRotation(moveDirection);
             playerBody.transform.rotation = Quaternion.Lerp(a, b, Time.deltaTime / rotationLerpTime);
         }
-
-        Vector3 moveDirectionWorld = moveDirection.transform.TransformDirection(inputKeyDirection);
-
-        rb.MovePosition(rb.position + moveDirectionWorld * moveSpeed * Time.deltaTime);
     }
 }
